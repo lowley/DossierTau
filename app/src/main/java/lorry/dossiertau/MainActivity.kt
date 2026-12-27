@@ -10,6 +10,9 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.viewModels
+import lorry.dossiertau.ui.memo.MemoComponent
+import lorry.dossiertau.ui.memo.MemoViewModel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -118,6 +121,8 @@ import lorry.dossiertau.ui.breadcrumb.BreadcrumbComponent
 import lorry.dossiertau.ui.displayedItem.DisplayedItem
 
 class MainActivity() : ComponentActivity() {
+    private val memoViewModel: MemoViewModel by viewModels()
+    private val memo by lazy { MemoComponent(memoViewModel) }
 
     val viewModel: TauViewModel by inject()
     val links: Links by inject()
@@ -147,6 +152,7 @@ class MainActivity() : ComponentActivity() {
 
         setContent {
             DossierTauTheme {
+                memo.Render()
                 val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
                 val sheetItem = remember { mutableStateOf<TauItem?>(null) }
                 val scope = rememberCoroutineScope()
@@ -465,6 +471,7 @@ class MainActivity() : ComponentActivity() {
                         ?: item
 
                     DisplayedItem(
+                        onEditMemo = memoViewModel::open,
                         item = displayItem,
                         setCurrentFolder = setCurrentFolder,
                         onClick = { filePath ->

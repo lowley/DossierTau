@@ -131,6 +131,15 @@ class FileMetadataManager() : ICapsuleIO {
     }
 
 
+    // En édition, distinguer une capsule absente d’une lecture impossible.
+    internal suspend fun readForEdit(file: File): CapsuleData {
+        return RandomAccessFile(file, "r").use { input ->
+            val parsed = readExistingMetadataInfo(input, input.length(), file.path)
+                ?: return@use CapsuleData()
+            checkNotNull(parsed.capsuleData)
+        }
+    }
+
     override suspend fun getCapsule(filePath: String): CapsuleData? {
         val file = File(filePath)
         if (!file.exists() || !file.isFile) return null
