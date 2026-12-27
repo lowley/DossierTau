@@ -160,7 +160,7 @@ fun MainActivity.DisplayedItem(
                 Box(modifier = imageModifier)
             }
 
-CornerSupplement(
+            CornerSupplement(
                 item = item,
                 modifier = Modifier,
                 getInfos = { currentItem ->
@@ -216,6 +216,10 @@ fun CornerSupplement(
         )
 
         //l'ajout à l'image proprement dit: encart supérieur gauche
+        val coinColor = if (item.name.value.startsWith("FI_")) Color(0xFF915E12)
+        else if (item.name.value.startsWith("SC_")) Color(0xFFBA2717)
+        else Color.DarkGray
+
         Box(
             modifier = modifier
                 .align(Alignment.TopStart)
@@ -224,10 +228,10 @@ fun CornerSupplement(
                     clip = true
                     shadowElevation = 0f
                 }
-                .background(Color.DarkGray)
+                .background(coinColor)
                 .width(boxWidth)
                 .border(
-                    1.dp, Color.DarkGray,
+                    1.dp, coinColor,
                     shape = shapeForInsert
                 )
                 .clickable {

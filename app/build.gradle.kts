@@ -87,6 +87,7 @@ android {
 
 
 dependencies {
+    implementation(libs.androidx.foundation)
     implementation(libs.core.ktx)
     implementation(libs.androidx.compose.testing)
     implementation(libs.androidx.compose.foundation)
