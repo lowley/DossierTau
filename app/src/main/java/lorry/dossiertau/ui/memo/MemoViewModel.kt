@@ -137,6 +137,11 @@ class MemoViewModel : ViewModel() {
         }
     }
 
+    fun dismissError() {
+        error = null
+        if (!ready) close()
+    }
+
     fun close() {
         setIsDisplayingMemoPalette(false)
         setSavedSelectedRange(null)

@@ -88,12 +88,13 @@ class MemoComponent(private val memoViewModel: MemoViewModel) : IMemoComponent {
             }
         }
         memoViewModel.error?.let { message ->
-            val dismiss = {
-                memoViewModel.error = null
-                if (!memoViewModel.ready) closeMemo()
-            }
-            AlertDialog(onDismissRequest = dismiss, text = { Text(message) },
-                confirmButton = { TextButton(onClick = dismiss) { Text("Fermer") } })
+            AlertDialog(
+                onDismissRequest = memoViewModel::dismissError,
+                text = { Text(message) },
+                confirmButton = {
+                    TextButton(onClick = memoViewModel::dismissError) { Text("Fermer") }
+                }
+            )
         }
     }
 
