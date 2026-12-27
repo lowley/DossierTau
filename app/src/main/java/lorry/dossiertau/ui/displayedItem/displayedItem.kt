@@ -59,6 +59,7 @@ import org.koin.dsl.koinApplication
 
 @Composable
 fun MainActivity.DisplayedItem(
+    onEditMemo: (TauItem) -> Unit,
     item: TauItem,
     setCurrentFolder: (TauPath) -> Unit,
     onClick: (TauPath) -> Unit,
@@ -166,7 +167,7 @@ fun MainActivity.DisplayedItem(
                 getInfos = { currentItem ->
                     displayRepo.getInfos(currentItem)
                 },
-                onTopLeftPanelClick = { currentItem -> },
+                onTopLeftPanelClick = onEditMemo,
             )
         }
 
